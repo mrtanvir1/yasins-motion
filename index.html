@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1022"><title>YASIN'S MOTION — Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Lora:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1022;--panel:#141c35;--panel2:#1c2948;--line:#33466f;--txt:#f3f6ff;--muted:#aab8d4;--accent:#8e78ff;--hot:#ffb84d;--good:#3bd3a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:var(--txt);background:#253457;border:1px solid #40557e;border-radius:9px;padding:8px 11px}button:hover{border-color:var(--accent)}button.primary{background:linear-gradient(120deg,#8872ff,#c34fc5);border:0;font-weight:750}button.warn{background:#63354a}button:disabled{opacity:.4;cursor:not-allowed}
+header{height:58px;position:sticky;top:0;z-index:10;background:#10182eee;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}.logo{font-weight:950;letter-spacing:.6px}.logo i{color:var(--hot);font-style:normal}.top-actions{display:flex;gap:7px;align-items:center}
+.app{display:grid;grid-template-columns:220px minmax(300px,1fr) 260px;gap:10px;padding:10px;max-width:1600px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.panel-head{padding:11px 12px;border-bottom:1px solid var(--line);font-weight:800;display:flex;justify-content:space-between;align-items:center}.panel-body{padding:11px}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{font-size:12px;padding:7px}.tabs button.active{background:var(--accent);border-color:var(--accent)}
+.left,.right{align-self:start;position:sticky;top:68px;max-height:calc(100vh - 78px);overflow:auto}.center{min-width:0}.field{width:100%;background:#0c142b;border:1px solid #35496f;color:var(--txt);border-radius:8px;padding:9px;margin:4px 0 9px}.label{font-size:11px;color:var(--muted);display:block;margin-top:6px}.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.asset{background:var(--panel2);border:1px solid #33476f;border-radius:9px;text-align:center;padding:8px;min-height:66px;cursor:pointer}.asset .em{font-size:25px;display:block}.asset small{font-size:10px;color:var(--muted)}.asset:hover{border-color:var(--hot)}
+.stage-shell{padding:12px}.stage{position:relative;margin:auto;width:100%;max-width:900px;aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:linear-gradient(135deg,#193d5b,#62417c);box-shadow:0 8px 30px #0008;touch-action:none}.layer{position:absolute;white-space:pre-wrap;user-select:none;cursor:move;transform:translate(-50%,-50%);text-align:center;min-width:25px;min-height:25px}.layer.selected{outline:1px dashed var(--hot);outline-offset:5px}.layer.txt{font-weight:900;text-shadow:0 3px 10px #0009;max-width:85%;line-height:1.25}.islamic-tools{border:1px solid #47644f;background:linear-gradient(135deg,#142f2b,#203d39);border-radius:12px;padding:12px;margin-top:10px}.islamic-tools .asset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.font-preview{padding:9px;border:1px solid var(--line);border-radius:8px;background:#0c142b;margin:6px 0;text-align:center}.font-upload{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.layer img{width:100%;height:100%;object-fit:contain;pointer-events:none}.toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:9px;border-top:1px solid var(--line)}.toolbar button{font-size:12px}.scene-strip{display:flex;gap:7px;overflow:auto;padding:10px}.scene-card{min-width:105px;background:#101a33;border:1px solid #35476b;border-radius:9px;padding:8px;text-align:center;cursor:pointer}.scene-card.active{border:2px solid var(--hot)}.scene-card b{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.timeline{border-top:1px solid var(--line);padding:10px}.track{display:flex;gap:5px;overflow:auto;margin:6px 0}.clip{height:30px;min-width:70px;background:#5746a4;border-radius:5px;padding:5px;font-size:10px;white-space:nowrap}.muted{color:var(--muted);font-size:11px}.row{display:flex;gap:6px;align-items:center}.row>*{flex:1;min-width:0}.hide{display:none!important}.notice{padding:8px;background:#1d3150;border-radius:8px;color:#d6e5ff;margin:8px 0;font-size:11px}.mobile-tabs{display:none}.right .panel-body{padding:10px}
+@media(max-width:950px){.app{grid-template-columns:190px minmax(250px,1fr)}.right{position:static;grid-column:1/-1;max-height:none}.right .panel-body{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(max-width:650px){header{height:52px}.app{display:flex;flex-direction:column;padding:7px}.left,.right{position:static;max-height:none}.left{order:2}.center{order:1}.right{order:3}.asset-grid{grid-template-columns:repeat(4,1fr)}.right .panel-body{display:block}.stage-shell{padding:7px}.logo{font-size:13px}.top-actions button{padding:7px;font-size:11px}}
+
+/* Mobile-first panel navigation patch */
+.mobile-nav{display:none}
+@media(max-width:650px){
+ body{padding-bottom:76px;overflow-x:hidden}
+ header{height:auto;min-height:54px;padding:8px 10px;gap:7px;flex-wrap:wrap}
+ .logo{font-size:13px}
+ .top-actions{gap:5px;flex-wrap:wrap;justify-content:flex-end}
+ .top-actions button{padding:7px 9px;font-size:11px;min-height:36px}
+ .app{display:block;padding:8px 8px 16px;max-width:100%;width:100%}
+ .app>.left,.app>.right{display:none;position:static;max-height:none;width:100%;margin:0 0 10px}
+ .app>.center{display:block;width:100%;min-width:0}
+ body[data-mobile-tab="assets"] .app>.left{display:block}
+ body[data-mobile-tab="assets"] .app>.center,
+ body[data-mobile-tab="assets"] .app>.right{display:none}
+ body[data-mobile-tab="properties"] .app>.right{display:block}
+ body[data-mobile-tab="properties"] .app>.center,
+ body[data-mobile-tab="properties"] .app>.left{display:none}
+ .panel{border-radius:12px}
+ .panel-head{padding:12px;font-size:14px}
+ .panel-body{padding:12px}
+ .stage-shell{padding:8px}
+ .stage{width:100%;max-width:100%;min-height:150px}
+ .toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
+ .toolbar button{min-height:42px;padding:8px 5px;font-size:12px}
+ .scene-strip{padding:10px;gap:8px}
+ .scene-card{min-width:118px;min-height:58px}
+ .timeline{padding:11px}
+ .track{min-height:34px}
+ .asset-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .asset{min-height:70px;padding:8px 4px}
+ .asset .em{font-size:27px}
+ .asset small{font-size:10px}
+ .field{font-size:14px;min-height:42px;padding:10px;margin:5px 0 10px}
+ textarea.field{min-height:88px}
+ .right .panel-body{display:block}
+ .right .row{gap:8px}
+ .right .row>*{min-width:0}
+ .right button{min-height:44px}
+ .mobile-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;z-index:50;left:0;right:0;bottom:0;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#10182ef5;border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+ .mobile-nav button{min-height:48px;padding:7px 4px;font-size:12px;border-radius:10px}
+ .mobile-nav button.active{background:linear-gradient(120deg,#8872ff,#c34fc5);border-color:transparent;font-weight:800}
+}
+
+</style></head>
+<body>
+<header><div class="logo">🎬 YASIN'S <i>MOTION</i></div><div class="top-actions"><span id="saveState" class="muted">Local Studio</span><button id="newProject">＋ New</button><button id="saveProject" class="primary">Save</button><button id="exportProject">Backup</button></div></header>
+<div class="app">
+<aside class="panel left">
+ <div class="panel-head">Studio Library <span class="muted">OFFLINE</span></div>
+ <div class="panel-body">
+  <div class="tabs" id="assetTabs"><button class="active" data-cat="সব">সব</button><button data-cat="জায়গা">Place</button><button data-cat="মানুষ">People</button><button data-cat="বস্তু">Object</button><button data-cat="ইমোজি">Emoji</button></div>
+  <div class="asset-grid" id="assetGrid" style="margin-top:10px"></div>
+  <hr style="border-color:var(--line);margin:12px 0">
+  <button style="width:100%" id="uploadImage">＋ Import Image / PNG</button><input id="imageInput" type="file" accept="image/*" multiple class="hide">
+  <button style="width:100%;margin-top:6px" id="uploadAudio">♫ Import Audio</button><input id="audioInput" type="file" accept="audio/*" class="hide">
+  <div class="muted" style="margin-top:8px">Imported media এই browser-এর local database-এ রাখা হবে।</div>
+  <div id="mediaAssets" class="asset-grid" style="margin-top:8px"></div>
+  <hr style="border-color:var(--line)">
+  <div class="panel-head" style="padding:8px 0;border:0">Templates</div><div id="templates" class="asset-grid"></div>
+ </div>
+</aside>
+<section class="center">
+ <div class="panel">
+  <div class="panel-head"><span>Canvas / Preview</span><div class="row" style="max-width:210px"><select id="ratio" class="field" style="margin:0;padding:5px"><option value="16/9">16:9</option><option value="9/16">9:16</option><option value="1/1">1:1</option><option value="4/5">4:5</option></select><button id="previewBtn">▶</button></div></div>
+  <div class="stage-shell"><div class="stage" id="stage"></div></div>
+  <div class="toolbar"><button id="addText">T Text</button><button id="addShape">▰ Shape</button><button id="duplicate">Duplicate</button><button id="deleteLayer" class="warn">Delete</button><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button></div>
+  <div class="panel-head">Scenes <button id="addScene">＋ Scene</button></div><div id="sceneStrip" class="scene-strip"></div>
+  <div class="timeline"><div class="row"><b>Timeline</b><span class="muted" id="durationLabel">0 sec</span><button id="sceneUp">↑</button><button id="sceneDown">↓</button></div><div id="track" class="track"></div><div class="muted">প্রতিটি Scene-এর সময় ডান পাশ থেকে পরিবর্তন করো। Scene select করে Layer সম্পাদনা করো।</div></div>
+ </div>
+ <div class="panel" style="margin-top:10px"><div class="panel-head">Script → Smart Scenes <span class="muted">KEYWORD ENGINE</span></div><div class="panel-body"><textarea id="script" class="field" style="min-height:80px" placeholder="একজন ডাক্তার হাসপাতালে রোগী দেখছেন। এরপর রোগী সুস্থ হয়ে বাড়ি ফিরলেন।"></textarea><div class="row"><button class="primary" id="scriptBuild">✨ Build Scenes</button><button id="addSubtitle">＋ Subtitle Layer</button></div><div class="muted">বাংলা/ইংরেজি keyword matching ব্যবহার করে স্থানীয়ভাবে scene তৈরি হয়। Generative AI backend এখনো সংযুক্ত নয়।</div></div></div>
+ <div class="panel islamic-tools"><div class="panel-head" style="padding:4px 0 10px;border:0">☪ Islamic Video Assistant <span class="muted">OFFLINE TOOLS</span></div>
+  <div class="muted">ইসলামিক ভিডিওর টেক্সট, আরবি জিকির, থিম ও দৃশ্যের দ্রুত শুরু। কুরআনের আয়াত/হাদিস প্রকাশের আগে নির্ভরযোগ্য উৎস থেকে নিজে যাচাই করে নেবে।</div>
+  <label class="label">ভিডিওর ধরন</label><select id="islamicType" class="field"><option value="reminder">ইসলামিক Reminder</option><option value="dua">দোয়া ও যিকির</option><option value="ramadan">রমজান</option><option value="prayer">সালাত / নামাজ</option><option value="seerah">সীরাত / শিক্ষা</option><option value="quote">ইসলামিক উক্তি</option></select>
+  <label class="label">দ্রুত যোগ করার আরবি/ইসলামিক টেক্সট</label><div class="asset-grid" id="islamicPhrases"></div>
+  <label class="label">নিজের বাংলা/আরবি বক্তব্য</label><textarea id="islamicMessage" class="field" rows="2" placeholder="এখানে নিজের যাচাইকৃত বক্তব্য লিখো..."></textarea>
+  <div class="row"><button id="islamicAddText" class="primary">＋ Text Layer</button><button id="islamicBuild">✨ Starter Scenes</button></div>
+  <label class="label">ইসলামিক ব্যাকগ্রাউন্ড</label><div class="asset-grid" id="islamicThemes"></div>
+ </div>
+</section>
+<aside class="panel right">
+ <div class="panel-head">Properties <span class="muted">SELECTED LAYER</span></div>
+ <div class="panel-body">
+  <div><label class="label">Layer Name / Text</label><textarea id="propText" class="field" rows="2"></textarea></div>
+  <div class="row"><div><label class="label">X position %</label><input id="propX" type="number" class="field" min="0" max="100"></div><div><label class="label">Y position %</label><input id="propY" type="number" class="field" min="0" max="100"></div></div>
+  <div class="row"><div><label class="label">Size px</label><input id="propSize" type="number" class="field" min="8" max="400"></div><div><label class="label">Rotation °</label><input id="propRot" type="number" class="field"></div></div>
+  <div class="row"><div><label class="label">Color</label><input id="propColor" type="color" class="field" value="#ffffff"></div><div><label class="label">Duration sec</label><input id="sceneDuration" type="number" class="field" min="1" max="120"></div></div>
+  <label class="label">Font / ফন্ট</label><select id="propFont" class="field"><option value="Noto Sans Bengali">Noto Sans Bengali</option><option value="Hind Siliguri">Hind Siliguri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Amiri">Amiri</option><option value="Lora">Lora</option><option value="Playfair Display">Playfair Display</option><option value="Georgia">Georgia</option><option value="system-ui">System Default</option></select>
+  <div class="font-upload"><button id="uploadFont">＋ Add Font (.ttf/.otf/.woff2)</button><input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2" class="hide"></div><div class="muted" id="fontStatus">নিজের ফন্ট যোগ করলে এই ব্রাউজারে সংরক্ষিত থাকবে।</div>
+  <div class="font-preview" id="fontPreview">বাংলা • English • العربية</div>
+  <label class="label">Animation</label><select id="propAnim" class="field"><option value="float">Float</option><option value="pop">Pop In</option><option value="fade">Fade</option><option value="none">None</option></select>
+  <label class="label">Background</label><select id="bgSelect" class="field"><option value="linear-gradient(135deg,#193d5b,#62417c)">Purple Blue</option><option value="linear-gradient(135deg,#143e43,#258b77)">Ocean</option><option value="linear-gradient(135deg,#673c28,#e6a04c)">Sunset</option><option value="linear-gradient(135deg,#193d26,#64a65e)">Nature</option><option value="#101827">Dark</option><option value="#f1eee8">Light</option></select>
+  <button id="applyProps" class="primary" style="width:100%">Apply Changes</button>
+  <div class="notice">Layer select করতে Canvas-এর object-এ tap করো। Mouse/touch drag করে সরানো যাবে।</div>
+  <div class="panel-head" style="padding:8px 0;border:0">Audio Mix</div>
+  <label class="label">Background music / audio</label><select id="audioTrack" class="field"><option value="">No audio track</option></select>
+  <label class="label">Volume <span id="volumeLabel">70%</span></label><input id="audioVolume" class="field" type="range" min="0" max="100" value="70">
+  <div class="muted">নির্বাচিত অডিও পুরো ভিডিওতে বাজবে। Export-এর সময় ভিডিওর সঙ্গে অডিও মিক্স হবে।</div>
+  <div class="panel-head" style="padding:8px 0;border:0">Export</div>
+  <label class="label">Frame rate</label><select id="fps" class="field"><option>24</option><option selected>30</option><option>60</option></select>
+  <button id="exportVideo" class="primary" style="width:100%">⬇ Render Video</button><button id="stopVideo" style="width:100%;margin-top:6px" disabled>Stop Render</button>
+  <div class="muted" id="exportStatus" style="margin-top:8px">Browser support অনুযায়ী WebM/MP4 তৈরি হবে।</div>
+  <hr style="border-color:var(--line)">
+  <button id="saveLocal" style="width:100%">Save project locally</button>
+ </div>
+</aside>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile editor navigation">
+ <button type="button" data-mobile-tab="studio" class="active">🎬 Studio</button>
+ <button type="button" data-mobile-tab="assets">🧩 Assets</button>
+ <button type="button" data-mobile-tab="properties">⚙ Properties</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+// Mobile panel navigation: keep the editing canvas uncluttered on narrow screens.
+(function(){
+ const nav=document.getElementById("mobileNav");
+ if(!nav)return;
+ const setTab=(tab)=>{
+  document.body.dataset.mobileTab=tab;
+  nav.querySelectorAll("button[data-mobile-tab]").forEach(btn=>{
+   const active=btn.dataset.mobileTab===tab;
+   btn.classList.toggle("active",active);
+   btn.setAttribute("aria-pressed",active?"true":"false");
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+ };
+ nav.addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-mobile-tab]");
+  if(btn)setTab(btn.dataset.mobileTab);
+ });
+ setTab("studio");
+})();
+
+const ASSETS=[
+["🏪","দোকান","জায়গা","দোকান বাজার shop store"],["🏥","হাসপাতাল","জায়গা","হাসপাতাল ডাক্তার hospital clinic"],["🏫","স্কুল","জায়গা","স্কুল school কলেজ"],["🏠","বাড়ি","জায়গা","বাড়ি ঘর বাড়ি home house"],["🏢","অফিস","জায়গা","অফিস office"],["🛣️","রাস্তা","জায়গা","রাস্তা road পথ"],["🌳","গাছ","জায়গা","গাছ tree বন"],["🏞️","পার্ক","জায়গা","পার্ক park মাঠ"],["🍽️","রেস্টুরেন্ট","জায়গা","রেস্টুরেন্ট খাবার hotel"],["🕌","মসজিদ","জায়গা","মসজিদ mosque"],["🧑‍⚕️","ডাক্তার","মানুষ","ডাক্তার doctor চিকিৎসক"],["👨‍⚕️","নার্স","মানুষ","নার্স nurse"],["👨","পুরুষ","মানুষ","পুরুষ ছেলে man"],["👩","নারী","মানুষ","নারী মেয়ে woman"],["🧒","শিশু","মানুষ","শিশু বাচ্চা child"],["👨‍🏫","শিক্ষক","মানুষ","শিক্ষক teacher"],["👮","পুলিশ","মানুষ","পুলিশ police"],["🚗","গাড়ি","বস্তু","গাড়ি car"],["🚑","অ্যাম্বুলেন্স","বস্তু","অ্যাম্বুলেন্স ambulance"],["📱","মোবাইল","বস্তু","মোবাইল phone"],["💻","কম্পিউটার","বস্তু","কম্পিউটার computer"],["📚","বই","বস্তু","বই book পড়া"],["💵","টাকা","বস্তু","টাকা money"],["🍲","খাবার","বস্তু","খাবার food"],["⚽","ফুটবল","বস্তু","ফুটবল ball"],["☀️","সূর্য","ইমোজি","সূর্য সকাল sun"],["🌙","চাঁদ","ইমোজি","চাঁদ রাত moon"],["❤️","হৃদয়","ইমোজি","ভালোবাসা love"],["✨","ঝিলিক","ইমোজি","আলো magic"],["⭐","তারকা","ইমোজি","তারকা star"]
+];
+const TEMPLATES=[["📣","Promo"],["📚","Education"],["🏥","Health"],["📖","Story"],["🛍️","Product"],["📱","Social"]];
+let project={name:"My Motion Project",ratio:"16/9",audioTrackId:null,audioVolume:0.7,scenes:[newScene("Welcome to YASIN'S MOTION")]},si=0,li=0,history=[],future=[],db=null,renderTimer=null,stopFlag=false,recording=null;
+const mediaURLs=new Map(), imageCache=new Map();
+function newScene(title="New Scene"){return {title,duration:4,bg:"linear-gradient(135deg,#193d5b,#62417c)",layers:[{id:crypto.randomUUID(),type:"text",text:title,x:50,y:52,size:38,color:"#ffffff",rotation:0,anim:"pop"}]}}
+function current(){return project.scenes[si]}function selected(){return current()?.layers[li]}
+function snap(){history.push(JSON.stringify(project));if(history.length>30)history.shift();future=[]}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderAssets(cat="সব"){$("assetGrid").innerHTML=ASSETS.filter(a=>cat==="সব"||a[2]===cat).map(a=>`<div class="asset" data-emoji="${a[0]}"><span class="em">${a[0]}</span><small>${a[1]}</small></div>`).join("")}
+function render(){let s=current();$("stage").style.aspectRatio=project.ratio;$("stage").style.background=s.bg;$("stage").innerHTML=s.layers.map((l,i)=>`<div class="layer ${l.type==="text"?"txt":""} ${i===li?"selected":""}" data-layer="${i}" style="left:${l.x}%;top:${l.y}%;font-size:${l.size}px;font-family:${fontCss(l.fontFamily)};color:${l.color};direction:${/[\u0600-\u06FF]/.test(l.text||"")?"rtl":"auto"};transform:translate(-50%,-50%) rotate(${l.rotation}deg);${l.anim==="float"?"animation:float 3s ease-in-out infinite":l.anim==="pop"?"animation:pop .5s ease-out":l.anim==="fade"?"animation:fade .8s ease-out":""}">${l.type==="image"?`<img src="${l.src}">`:esc(l.text)}</div>`).join("");$("sceneStrip").innerHTML=project.scenes.map((s,i)=>`<div class="scene-card ${i===si?"active":""}" data-scene="${i}"><span>${i+1}</span><b>${esc(s.title)}</b><small>${s.duration}s</small></div>`).join("");$("track").innerHTML=current().layers.map((l,i)=>`<div class="clip" data-layer="${i}">${l.type==="image"?"Image":esc(l.text.slice(0,13))}</div>`).join("");$("durationLabel").textContent=project.scenes.reduce((n,s)=>n+s.duration,0)+" sec";$("sceneDuration").value=s.duration;$("bgSelect").value=s.bg;syncProps()}
+function syncProps(){let l=selected();if(!l)return;$("propText").value=l.text||l.name||"Image";$("propX").value=l.x;$("propY").value=l.y;$("propSize").value=l.size;$("propRot").value=l.rotation;$("propColor").value=l.color||"#ffffff";$("propAnim").value=l.anim||"none";$("propFont").value=l.fontFamily||(/[\u0600-\u06FF]/.test(l.text||"")?"Noto Naskh Arabic":"Noto Sans Bengali");$("fontPreview").style.fontFamily=fontCss($("propFont").value)}
+function fontCss(name){return name?`"${String(name).replace(/["\\]/g,"")}",serif`:"system-ui"}
+const ISLAMIC_PHRASES=[["﷽","বিসমিল্লাহ"],["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","পূর্ণ বিসমিল্লাহ"],["الْحَمْدُ لِلَّهِ","আলহামদুলিল্লাহ"],["سُبْحَانَ اللَّهِ","সুবহানাল্লাহ"],["اللَّهُ أَكْبَرُ","আল্লাহু আকবার"],["أَسْتَغْفِرُ اللَّهَ","আস্তাগফিরুল্লাহ"],["لَا إِلَٰهَ إِلَّا اللَّهُ","কালিমা তাওহিদ"],["اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ","দরুদ"],["السَّلَامُ عَلَيْكُمْ","সালাম"],["رَمَضَانُ مُبَارَكٌ","রমজান মোবারক"],["جَزَاكَ اللَّهُ خَيْرًا","জাযাকাল্লাহু খাইরান"],["رَضِيَ اللَّهُ عَنْهُ","রাদিয়াল্লাহু আনহু"]];
+const ISLAMIC_BACKGROUNDS=[["🌙","Night","linear-gradient(145deg,#071b31,#153e54,#234b54)"],["🕌","Mosque","linear-gradient(145deg,#102b27,#27634d,#a17b3d)"],["✨","Gold","linear-gradient(145deg,#211b2c,#5a4428,#b18a45)"],["🌿","Green","linear-gradient(145deg,#0b2924,#145b43,#6b8b55)"],["📜","Parchment","linear-gradient(145deg,#3c3025,#92764b,#d5bf91)"]];
+function initIslamicTools(){const phraseBox=$("islamicPhrases"),themeBox=$("islamicThemes");if(!phraseBox||phraseBox.dataset.ready)return;phraseBox.dataset.ready="1";phraseBox.innerHTML=ISLAMIC_PHRASES.map((p,i)=>`<button class="asset" data-phrase="${i}" style="min-height:66px"><span class="em" style="font-family:'Noto Naskh Arabic','Amiri',serif;font-size:21px">${p[0]}</span><small>${p[1]}</small></button>`).join("");themeBox.innerHTML=ISLAMIC_BACKGROUNDS.map((t,i)=>`<button class="asset" data-theme="${i}" style="background:${t[2]}"><span class="em">${t[0]}</span><small>${t[1]}</small></button>`).join("");phraseBox.onclick=e=>{let b=e.target.closest("[data-phrase]");if(b){let p=ISLAMIC_PHRASES[+b.dataset.phrase];addLayer(p[0],"text");selected().fontFamily="Noto Naskh Arabic";selected().size=46;render()}};themeBox.onclick=e=>{let b=e.target.closest("[data-theme]");if(b){snap();current().bg=ISLAMIC_BACKGROUNDS[+b.dataset.theme][2];render()}};$("islamicAddText").onclick=()=>{let t=$("islamicMessage").value.trim();if(t)addLayer(t,"text")};$("islamicBuild").onclick=()=>{snap();let kind=$("islamicType").value;let titles={reminder:"Islamic Reminder",dua:"Dua & Dhikr",ramadan:"Ramadan Kareem",prayer:"Salah Reminder",seerah:"Seerah & Lessons",quote:"Islamic Reflection"};let bg=ISLAMIC_BACKGROUNDS[kind==="ramadan"?0:kind==="dua"?2:1][2];project.scenes=[newScene(titles[kind]),newScene("A gentle reminder"),newScene("May Allah guide us")];project.scenes.forEach((sc,i)=>{sc.bg=bg;sc.layers=[{id:crypto.randomUUID(),type:"text",text:i===0?"﷽":i===1?"আল্লাহকে স্মরণ করি":"آمِينَ",x:50,y:43,size:i===0?78:42,color:"#f8e7b0",rotation:0,anim:"fade",fontFamily:i===0||i===2?"Noto Naskh Arabic":"Hind Siliguri"},{id:crypto.randomUUID(),type:"text",text:i===0?titles[kind]:i===1?"নিশ্চিত ও বিশুদ্ধ জ্ঞান থেকে শিক্ষা গ্রহণ করি":"নিজের যাচাইকৃত দোয়া বা বার্তা এখানে লিখুন",x:50,y:70,size:25,color:"#ffffff",rotation:0,anim:"float",fontFamily:"Hind Siliguri"}]});si=0;li=0;render()}}
+$("uploadFont").onclick=()=>$("fontInput").click();
+$("fontInput").onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{if(!db)throw Error("Database not ready");let id=await new Promise((res,rej)=>{let r=store("media","readwrite").add({name:f.name,type:f.type,kind:"font",blob:f,created:Date.now()});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});let family="Custom_"+id;let url=URL.createObjectURL(f);let face=new FontFace(family,`url(${url})`);await face.load();document.fonts.add(face);let opt=document.createElement("option");opt.value=family;opt.textContent=f.name;$("propFont").append(opt);$("propFont").value=family;$("fontStatus").textContent="ফন্ট যোগ হয়েছে: "+f.name;let l=selected();if(l){snap();l.fontFamily=family;render()}}catch(err){$("fontStatus").textContent="ফন্ট যোগ করা যায়নি: "+err.message}e.target.value=""};
+$("propFont").onchange=()=>{$("fontPreview").style.fontFamily=fontCss($("propFont").value)};
+function selectLayer(i){li=i;render()}
+function addLayer(text,type="text",src="",mediaId=null){snap();current().layers.push({id:crypto.randomUUID(),type,text,name:text,src,mediaId,x:50,y:50,size:type==="text"?34:72,color:"#ffffff",rotation:0,anim:"pop",fontFamily:/[\u0600-\u06FF]/.test(text)?"Noto Naskh Arabic":"Noto Sans Bengali"});li=current().layers.length-1;render()}
+$("assetGrid").onclick=e=>{let a=e.target.closest("[data-emoji]");if(a)addLayer(a.dataset.emoji)};
+$("assetTabs").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;document.querySelectorAll("#assetTabs button").forEach(x=>x.classList.toggle("active",x===b));renderAssets(b.dataset.cat)};
+$("addText").onclick=()=>addLayer("Your text");$("addShape").onclick=()=>addLayer("⬤");$("addSubtitle").onclick=()=>addLayer("Subtitle text");
+$("duplicate").onclick=()=>{let l=selected();if(!l)return;snap();let c={...l,id:crypto.randomUUID(),x:Math.min(90,l.x+6),y:Math.min(90,l.y+6)};current().layers.push(c);li=current().layers.length-1;render()};
+$("deleteLayer").onclick=()=>{if(current().layers.length<2)return;snap();current().layers.splice(li,1);li=Math.max(0,li-1);render()};
+$("applyProps").onclick=()=>{let l=selected();if(!l)return;snap();l.text=$("propText").value;l.x=clamp(+$("propX").value,0,100);l.y=clamp(+$("propY").value,0,100);l.size=clamp(+$("propSize").value,8,400);l.rotation=+$("propRot").value;l.color=$("propColor").value;l.anim=$("propAnim").value;l.fontFamily=$("propFont").value;current().duration=clamp(+$("sceneDuration").value,1,120);current().bg=$("bgSelect").value;render()};
+function clamp(n,a,b){return Math.max(a,Math.min(b,n||a))}
+$("stage").addEventListener("pointerdown",e=>{let el=e.target.closest(".layer");if(!el)return;li=+el.dataset.layer;let l=selected(),rect=$("stage").getBoundingClientRect();let move=ev=>{l.x=clamp((ev.clientX-rect.left)/rect.width*100,0,100);l.y=clamp((ev.clientY-rect.top)/rect.height*100,0,100);el.style.left=l.x+"%";el.style.top=l.y+"%";syncProps()};let end=()=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",end);snap()};window.addEventListener("pointermove",move);window.addEventListener("pointerup",end);render()});
+$("sceneStrip").onclick=e=>{let c=e.target.closest("[data-scene]");if(c){si=+c.dataset.scene;li=0;render()}};
+$("track").onclick=e=>{let c=e.target.closest("[data-layer]");if(c)selectLayer(+c.dataset.layer)};
+$("addScene").onclick=()=>{snap();project.scenes.push(newScene("New Scene"));si=project.scenes.length-1;li=0;render()};
+$("sceneUp").onclick=()=>{if(si>0){snap();[project.scenes[si-1],project.scenes[si]]=[project.scenes[si],project.scenes[si-1]];si--;render()}};
+$("sceneDown").onclick=()=>{if(si<project.scenes.length-1){snap();[project.scenes[si+1],project.scenes[si]]=[project.scenes[si],project.scenes[si+1]];si++;render()}};
+$("ratio").onchange=()=>{project.ratio=$("ratio").value;render()};
+$("scriptBuild").onclick=()=>{let text=$("script").value.trim();if(!text)return alert("আগে স্ক্রিপ্ট লিখো");snap();project.scenes=text.split(/[।.!?\\n]+/).map(x=>x.trim()).filter(Boolean).map(line=>{let words=line.toLowerCase();let matches=ASSETS.filter(a=>a[3].split(" ").some(k=>k&&words.includes(k)));let s=newScene(line);s.layers=[{id:crypto.randomUUID(),type:"text",text:line,x:50,y:80,size:25,color:"#fff",rotation:0,anim:"fade"},...(matches.slice(0,3).map((a,i)=>({id:crypto.randomUUID(),type:"text",text:a[0],x:30+i*20,y:38,size:78,color:"#fff",rotation:0,anim:"float"})))];return s});si=0;li=0;render()};
+$("newProject").onclick=()=>{if(confirm("নতুন প্রজেক্ট শুরু করবে?")){snap();project={name:"Untitled Project",ratio:"16/9",scenes:[newScene()]};si=li=0;render()}};
+async function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open("YasinsMotionStudio",1);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains("media"))d.createObjectStore("media",{keyPath:"id",autoIncrement:true});if(!d.objectStoreNames.contains("projects"))d.createObjectStore("projects")};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function store(name,mode="readonly"){return db.transaction(name,mode).objectStore(name)}
+async function restoreMedia(){if(!db)return;let items=await new Promise((res,rej)=>{let r=store("media").getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)});for(let item of items){let url=URL.createObjectURL(item.blob);mediaURLs.set(item.id,url);if(item.kind==="font"){let family="Custom_"+item.id;let face=new FontFace(family,`url(${url})`);try{await face.load();document.fonts.add(face);let opt=document.createElement("option");opt.value=family;opt.textContent=item.name;$("propFont").append(opt)}catch(err){console.warn("Font load failed",err)}}if(item.kind==="image"){let img=new Image();img.onload=()=>{imageCache.set(item.id,img);imageCache.set(url,img)};img.src=url;let el=document.createElement("div");el.className="asset";el.innerHTML=`<img src="${url}" style="width:100%;height:38px;object-fit:contain"><small>${esc(item.name)}</small>`;el.onclick=()=>addLayer(item.name,"image",url,item.id);$("mediaAssets").append(el)}}for(let sc of project.scenes)for(let l of sc.layers||[])if(l.mediaId&&mediaURLs.has(l.mediaId)){l.src=mediaURLs.get(l.mediaId);let img=new Image();img.onload=()=>{imageCache.set(l.mediaId,img);imageCache.set(l.src,img)};img.src=l.src}}
+async function getMediaItem(id){if(!db||!id)return null;return new Promise(resolve=>{let r=store("media").get(Number(id));r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null)})}
+async function refreshAudioTracks(){let sel=$("audioTrack");if(!sel)return;let keep=project.audioTrackId==null?"":String(project.audioTrackId);sel.innerHTML='<option value="">No audio track</option>';if(db){let items=await new Promise(resolve=>{let r=store("media").getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>resolve([])});for(let item of items.filter(x=>x.kind==="audio")){let o=document.createElement("option");o.value=item.id;o.textContent=item.name;sel.append(o)}}sel.value=keep;if(sel.value!==keep)project.audioTrackId=null;$("audioVolume").value=Math.round((project.audioVolume??0.7)*100);$("volumeLabel").textContent=$("audioVolume").value+"%"}
+$("audioTrack").onchange=()=>{project.audioTrackId=$("audioTrack").value?Number($("audioTrack").value):null;saveProject().catch(()=>{})};
+$("audioVolume").oninput=()=>{$("volumeLabel").textContent=$("audioVolume").value+"%";project.audioVolume=Number($("audioVolume").value)/100};$("audioVolume").onchange=()=>saveProject().catch(()=>{});
+async function saveProject(){localStorage.setItem("ymStudioProject",JSON.stringify(project));await new Promise((res,rej)=>{let r=store("projects","readwrite").put(project,"autosave");r.onsuccess=res;r.onerror=rej});$("saveState").textContent="Saved ✓"}
+$("saveProject").onclick=saveProject;$("saveLocal").onclick=saveProject;
+$("exportProject").onclick=()=>download("yasins-motion-project.json",JSON.stringify(project,null,2),"application/json");
+function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+$("uploadImage").onclick=()=>$("imageInput").click();$("uploadAudio").onclick=()=>$("audioInput").click();
+async function importFiles(files,kind){for(let f of files){let id=await new Promise((res,rej)=>{let r=store("media","readwrite").add({name:f.name,type:f.type,kind,blob:f,created:Date.now()});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});let url=URL.createObjectURL(f);mediaURLs.set(id,url);if(kind==="image"){let img=new Image();img.onload=()=>{imageCache.set(id,img);imageCache.set(url,img)};img.src=url;}let el=document.createElement("div");el.className="asset";el.innerHTML=kind==="image"?`<img src="${url}" style="width:100%;height:38px;object-fit:contain"><small>${esc(f.name)}</small>`:`<span class="em">🎵</span><small>${esc(f.name)}</small>`;el.onclick=()=>{if(kind==="image")addLayer(f.name,"image",url,id);else{$("audioTrack").value=String(id);project.audioTrackId=id;saveProject().catch(()=>{});refreshAudioTracks()}};$("mediaAssets").append(el)}if(kind==="audio")await refreshAudioTracks() }
+$("imageInput").onchange=e=>importFiles(e.target.files,"image");$("audioInput").onchange=e=>importFiles(e.target.files,"audio");
+TEMPLATES.forEach(([e,n])=>{let d=document.createElement("div");d.className="asset";d.innerHTML=`<span class="em">${e}</span><small>${n}</small>`;d.onclick=()=>{snap();project.scenes=[newScene(n+" — Intro"),newScene("Main Message"),newScene("Thank You")];si=li=0;render()};$("templates").append(d)});
+$("undo").onclick=()=>{if(!history.length)return;future.push(JSON.stringify(project));project=JSON.parse(history.pop());si=0;li=0;render()};
+$("redo").onclick=()=>{if(!future.length)return;history.push(JSON.stringify(project));project=JSON.parse(future.pop());si=0;li=0;render()};
+let previewing=false;
+$("previewBtn").onclick=()=>{if(previewing){clearInterval(renderTimer);previewing=false;$("previewBtn").textContent="▶";render();return}previewing=true;$("previewBtn").textContent="Ⅱ";let idx=si;renderTimer=setInterval(()=>{idx=(idx+1)%project.scenes.length;si=idx;li=0;render()},Math.max(1000,current().duration*1000))};
+function drawFrame(ctx,c,s,time){let w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let colors=(String(s.bg||"").match(/#[0-9a-fA-F]{3,8}/g)||["#193d5b","#62417c"]);if(colors.length>1){let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);ctx.fillStyle=g}else ctx.fillStyle=colors[0];ctx.fillRect(0,0,w,h);for(let l of s.layers){ctx.save();ctx.translate(w*l.x/100,h*l.y/100);ctx.rotate((l.rotation||0)*Math.PI/180);let anim=l.anim==="pop"?Math.min(1,time*3):l.anim==="fade"?Math.min(1,time*2):l.anim==="float"?1+Math.sin(time*2)*.04:1;ctx.globalAlpha=anim;if(l.type==="image"){let img=imageCache.get(l.mediaId)||imageCache.get(l.src);if(img&&img.complete&&img.naturalWidth){let scale=l.size*(w/900),iw=img.naturalWidth,ih=img.naturalHeight,f=Math.min(scale*2/iw,scale*2/ih);ctx.shadowColor="#0009";ctx.shadowBlur=8;ctx.drawImage(img,-iw*f/2,-ih*f/2,iw*f,ih*f)}else{ctx.font=`${l.size*(w/900)}px system-ui`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("▧",0,0)}}else{ctx.textAlign="center";ctx.textBaseline="middle";ctx.direction=/[\u0600-\u06FF]/.test(l.text||"")?"rtl":"ltr";ctx.fillStyle=l.color||"#fff";ctx.shadowColor="#0009";ctx.shadowBlur=8;ctx.font=`bold ${l.size*(w/900)}px ${fontCss(l.fontFamily)}`;ctx.fillText(l.text,0,0,w*.85)}ctx.restore()}}
+let recorder,recordStop=false,activeAudioContext=null,activeAudioElement=null;
+$("exportVideo").onclick=async()=>{
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){$("exportStatus").textContent="এই browser video export support করে না।";return}
+ if(!project.scenes.length){$("exportStatus").textContent="প্রথমে একটি Scene তৈরি করো।";return}
+ let c=document.createElement("canvas");let ratio=project.ratio||"16/9",parts=ratio.split("/").map(Number),rw=parts[0]/(parts[1]||1);if(rw>=1){c.width=1280;c.height=Math.round(1280/rw)}else{c.height=1280;c.width=Math.round(1280*rw)}
+ await document.fonts.ready;
+ let ctx=c.getContext("2d"),stream=c.captureStream(+$("fps").value);
+ let mime=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){$("exportStatus").textContent="এই browser-এ সমর্থিত ভিডিও ফরম্যাট নেই।";return}
+ let audioCtx=null,audioEl=null;
+ try{if(project.audioTrackId){let item=await getMediaItem(project.audioTrackId);if(item&&item.blob){audioEl=new Audio();audioEl.src=URL.createObjectURL(item.blob);audioEl.loop=true;audioEl.preload="auto";audioCtx=new (window.AudioContext||window.webkitAudioContext)();let source=audioCtx.createMediaElementSource(audioEl),gain=audioCtx.createGain(),dest=audioCtx.createMediaStreamDestination();gain.gain.value=Number(project.audioVolume??0.7);source.connect(gain);gain.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));await audioCtx.resume();await audioEl.play();activeAudioContext=audioCtx;activeAudioElement=audioEl;}}
+ }catch(err){console.warn("Audio mix unavailable",err);$("exportStatus").textContent="অডিও চালু করা যায়নি; ভিডিও অডিও ছাড়া রেন্ডার হবে।";if(audioCtx)await audioCtx.close().catch(()=>{});audioCtx=null;audioEl=null}
+ let chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=async()=>{let blob=new Blob(chunks,{type:mime});download("YASINS-MOTION."+(mime.includes("mp4")?"mp4":"webm"),blob,mime);$("exportStatus").textContent="Export complete · "+(mime.includes("mp4")?"MP4":"WebM")+(project.audioTrackId?" + Audio":"")+" · "+(blob.size/1024/1024).toFixed(1)+" MB";$("stopVideo").disabled=true;stream.getTracks().forEach(t=>t.stop());if(activeAudioElement){activeAudioElement.pause();activeAudioElement.src="";activeAudioElement=null}if(activeAudioContext){await activeAudioContext.close().catch(()=>{});activeAudioContext=null}};
+ recorder.start(250);$("stopVideo").disabled=false;recordStop=false;$("exportStatus").textContent="Rendering video"+(audioEl?" with audio…":"…");let i=0,sceneStart=performance.now();function frame(now){if(recordStop||i>=project.scenes.length){if(recorder.state!=="inactive")recorder.stop();return}let sc=project.scenes[i],t=(now-sceneStart)/1000;drawFrame(ctx,c,sc,t);if(t>=sc.duration){i++;sceneStart=now}requestAnimationFrame(frame)}requestAnimationFrame(frame)
+};
+$("stopVideo").onclick=()=>{recordStop=true;if(recorder&&recorder.state!=="inactive")recorder.stop();$("stopVideo").disabled=true};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+(async()=>{try{db=await openDB();let saved=await new Promise(res=>{let r=store("projects").get("autosave");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)});if(saved){project=saved;await restoreMedia();render()}else{await restoreMedia()}await refreshAudioTracks()}catch(e){$("saveState").textContent="Local mode"}})();
+renderAssets();initIslamicTools();render();
+</script>
+<style>@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes float{50%{translate:0 -10px}}</style>
+</body></html>

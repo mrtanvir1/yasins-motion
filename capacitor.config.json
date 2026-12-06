@@ -1,0 +1,9 @@
+{
+  "appId": "bd.yasin.motion",
+  "appName": "YASIN'S MOTION",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
